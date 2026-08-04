@@ -798,12 +798,14 @@ public class RayNeoInputInterceptor {
                 }
 
                 // On the search results screen, the right magnifying-glass orb is
-                // the "record a new Gemini search" control. Detect it by BOTH the
-                // cursor (player) and the focused view (search screen has no
-                // cursor, so the cursor check alone never fired there).
+                // the "record a new Gemini search" control. Only treat it as the
+                // target when the tap actually resolves to that orb (by pointer
+                // coordinates or focus). Do not use the orb's lingering visual
+                // activated state by itself: after a video-row swipe Android can
+                // leave the orb activated while the tap focus is a result card,
+                // which used to route a video tap into Gemini voice search.
                 if (isCursorInsideViewId(R.id.lb_search_bar_search_orb)
-                        || isInsideViewId(target, R.id.lb_search_bar_search_orb)
-                        || isSearchBarSearchOrbActive()) {
+                        || isInsideViewId(target, R.id.lb_search_bar_search_orb)) {
                     android.util.Log.d(TAG, "injectClick -> Gemini voice search (search magnifying glass)");
                     GeminiVoiceSearch.start(mActivity);
                     return;
