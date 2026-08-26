@@ -4,6 +4,44 @@ SmartTubular is a RayNeo X3 Pro fork of SmartTube. This changelog covers the
 RayNeo-specific additions on top of upstream SmartTube (base version 31.45).
 See [`CREDITS.md`](./CREDITS.md) for project lineage and licensing.
 
+## [0.4.4-beta] — Messages both eyes can read (EXPERIMENTAL)
+
+> ⚠️ **Experimental.** Point update on 0.4.3-beta.
+
+### Fixed
+- **Voice-search messages were unreadable on the glasses.** Every message the
+  search showed — "Listening… speak now", "Searching…", errors, the microphone
+  prompt and the missing-key notice — was an Android `Toast`. A Toast is drawn
+  in its own window, outside the content view that `RayNeoMirrorHelper` copies
+  to the right eye, and is positioned against the real 1280×480 panel while the
+  app runs in a 640px space. It therefore landed across the seam or in one lens
+  only, which is what users saw when they tapped search.
+
+  They are now drawn by `RayNeoBanner`, a small view attached inside the
+  mirrored content view — so the existing binocular mirroring carries them to
+  both eyes with no additional mirroring work. Off-device the code falls back
+  to a normal `Toast`, since without a second eye the system's own placement is
+  correct.
+
+### Known limitations
+- Windows drawn by the SYSTEM still cannot be mirrored from inside the app:
+  the runtime microphone-permission dialog, the IME and volume overlays are
+  separate windows. Grant the microphone permission once at first launch to
+  keep that dialog out of the search flow.
+- The four `Gemini key saved` messages from `GeminiKeyReceiver` are still
+  Toasts. It is a `BroadcastReceiver` with no Activity to attach a view to, and
+  it can fire while the app is in the background; the adb command that triggers
+  it reports success in the terminal regardless.
+
+## [0.4.3-beta] — Video tap routing hotfix (EXPERIMENTAL)
+
+> ⚠️ **Experimental.** Hotfix on 0.4.2-beta.
+
+### Fixed
+- Video-card taps on search results were misrouted into Gemini voice search
+  when the search/mic orb retained a stale activated visual state. Tapping a
+  result opens the video again.
+
 ## [0.4.2-beta] — Click calibration fix (EXPERIMENTAL)
 
 > ⚠️ **Experimental.** Point update on 0.4.1-beta.

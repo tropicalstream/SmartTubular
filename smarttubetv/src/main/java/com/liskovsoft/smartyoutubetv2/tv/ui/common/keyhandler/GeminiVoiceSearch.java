@@ -9,7 +9,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
 import android.util.Log;
-import android.widget.Toast;
 
 import com.liskovsoft.sharedutils.helpers.PermissionHelpers;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter;
@@ -475,11 +474,20 @@ public final class GeminiVoiceSearch {
         return (stored != null && !stored.isEmpty()) ? stored : null;
     }
 
+    /**
+     * Every message this search shows, routed through a banner drawn INSIDE
+     * the mirrored content view rather than a system Toast.
+     *
+     * A Toast is its own window, outside the view RayNeoMirrorHelper copies to
+     * the right eye, and is positioned against the real 1280px panel while
+     * this app runs in a 640px coordinate space — so it appeared across the
+     * seam or in one lens only. Users reported exactly that: tapping search
+     * produced a message they could not read. RayNeoBanner is a child of the
+     * content view, so the existing mirroring carries it to both eyes with no
+     * extra work, and it falls back to a Toast off-device.
+     */
     private static void toast(Activity a, String msg) {
-        try {
-            Toast.makeText(a, msg, Toast.LENGTH_SHORT).show();
-        } catch (Throwable ignored) {
-        }
+        com.liskovsoft.smartyoutubetv2.tv.util.RayNeoBanner.show(a, msg);
     }
 
     /** Short "listening" beep, matching the original recognizer cue. */
