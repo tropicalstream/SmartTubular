@@ -495,7 +495,7 @@ public class VideoLoaderController extends BasePlayerController {
 
         if (Helpers.containsAny(message, "Unexpected token", "Syntax error", "invalid argument") || // temporal fix
                 Helpers.equalsAny(className, "PoTokenException", "BadWebViewException")) {
-            YouTubeServiceManager.instance().applyNoPlaybackFix();
+            YouTubeServiceManager.instance().switchNextClient();
             reloadVideo();
         } else if (Helpers.containsAny(message, "is not defined")) {
             YouTubeServiceManager.instance().invalidateCache();
@@ -540,7 +540,7 @@ public class VideoLoaderController extends BasePlayerController {
         if (Helpers.startsWithAny(errorContent, "Unable to connect to")) {
             // No internet connection or WRONG DATE on the device
             // Recently this message starting to show for other reasons
-            YouTubeServiceManager.instance().applyNoPlaybackFix(); // ?
+            YouTubeServiceManager.instance().switchNextClient(); // ?
             //switchNextEngine(); // ?
             //restartEngine = false;
         } else if (error instanceof OutOfMemoryError || (error != null && error.getCause() instanceof OutOfMemoryError)) {
@@ -575,13 +575,13 @@ public class VideoLoaderController extends BasePlayerController {
             // "Unexpected ArrayIndexOutOfBoundsException", "Unexpected IndexOutOfBoundsException"
 
             //if (Helpers.startsWithAny(errorContent, "Response code: 403")) {
-            //    YouTubeServiceManager.instance().applyNoPlaybackFix();
+            //    YouTubeServiceManager.instance().switchNextClient();
             //} else if (isSubtitlesEnabled()) {
             //    disableSubtitles(); // Response code: 429
             //} else if (getPlayerTweaksData().isHighBitrateFormatsEnabled()) {
             //    getPlayerTweaksData().setHighBitrateFormatsEnabled(false); // Response code: 429
             //} else {
-            //    YouTubeServiceManager.instance().applyNoPlaybackFix(); // Response code: 403
+            //    YouTubeServiceManager.instance().switchNextClient(); // Response code: 403
             //}
 
             boolean isGeneralError = Helpers.startsWithAny(errorContent, "Response code: 429", "Response code: 500");
@@ -590,7 +590,7 @@ public class VideoLoaderController extends BasePlayerController {
             } else if (isGeneralError && getPlayerTweaksData().isHighBitrateFormatsEnabled()) {
                 getPlayerTweaksData().setHighBitrateFormatsEnabled(false); // Response code: 429
             } else {
-                YouTubeServiceManager.instance().applyNoPlaybackFix(); // Response code: 403
+                YouTubeServiceManager.instance().switchNextClient(); // Response code: 403
             }
 
             restartEngine = false;
