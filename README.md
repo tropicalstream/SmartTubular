@@ -6,6 +6,10 @@ SmartTubular is a RayNeo X3 Pro AR glasses edition of SmartTube, a free and open
 
 ![SmartTubular browse view](./images/browse_home.png)
 
+## Demo
+
+[![SmartTubular](https://i.ytimg.com/vi/N7zZzf7ZBDI/hqdefault.jpg)](https://youtu.be/N7zZzf7ZBDI)
+
 ## Controls
 
 - On-screen mouse pointer, driven by the temple trackpad, for player controls
